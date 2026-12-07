@@ -4,8 +4,7 @@
   <name>sts3215_ros2</name>
   <version>0.1.0</version>
   <description>ROS 2 driver node for Feetech STS3215 servos: joint states, commands, heartbeat watchdog, e-stop and diagnostics.</description>
-  <!-- TODO: replace the placeholder address before publishing. -->
-  <maintainer email="maintainer@example.com">Hyungjoo Jeon</maintainer>
+  <maintainer email="29724960+Alpenj@users.noreply.github.com">Hyungjoo Jeon</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

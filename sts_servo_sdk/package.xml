@@ -3,8 +3,7 @@
   <name>sts_servo_sdk</name>
   <version>0.1.0</version>
   <description>Feetech STS3215 serial protocol library (no ROS dependency), fake servo bus and CLI.</description>
-  <!-- TODO: replace the placeholder address before publishing. -->
-  <maintainer email="maintainer@example.com">Hyungjoo Jeon</maintainer>
+  <maintainer email="29724960+Alpenj@users.noreply.github.com">Hyungjoo Jeon</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>cmake</buildtool_depend>

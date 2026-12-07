@@ -52,7 +52,7 @@ A fault holds position instead of cutting torque, because an arm with torque off
 
 ```bash
 mkdir -p ~/ws/src && cd ~/ws/src
-git clone <this repo> sts3215_ros2_driver
+git clone https://github.com/Alpenj/sts3215_ros2_driver.git
 cd ~/ws
 rosdep install --from-paths src --ignore-src -y
 colcon build
