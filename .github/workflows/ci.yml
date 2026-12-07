@@ -19,6 +19,7 @@ jobs:
       - name: Install dependencies
         run: |
           apt-get update
+          apt-get install -y --no-install-recommends file  # CPack DEB calls `file` for shlibdeps
           rosdep update --rosdistro jazzy
           rosdep install --from-paths src --ignore-src -y --rosdistro jazzy
 
