@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src/sts3215_ros2_driver
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths src --ignore-src -y --rosdistro jazzy
+
+      - name: Build
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --event-handlers console_cohesion+
+
+      - name: Test
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon test --event-handlers console_cohesion+
+          colcon test-result --verbose
+
+      - name: Fake-bus CLI smoke test
+        run: |
+          ./build/sts_servo_sdk/sts_cli --fake scan 8
+          ./build/sts_servo_sdk/sts_cli --fake move 1 3000
+
+      - name: Debian package
+        run: |
+          cd build/sts_servo_sdk
+          cpack -G DEB
+          dpkg-deb -c libsts-servo-sdk-dev_*.deb
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb
+          path: build/sts_servo_sdk/*.deb
